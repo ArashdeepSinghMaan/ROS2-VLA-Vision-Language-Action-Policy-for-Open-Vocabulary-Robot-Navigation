@@ -1,0 +1,55 @@
+classes:
+- road
+- grass
+- dirt
+- gravel
+- mud
+- puddle
+- rubble
+- trench
+- stairs
+- bushes
+- trees
+- container
+- box
+- truck
+- sign
+traversal_cost:
+  road: 1.0
+  grass: 1.4
+  dirt: 1.2
+  gravel: 1.3
+  mud: 2.5
+  puddle: 3.0
+  rubble: 2.5
+lethal:
+- box
+- bushes
+- container
+- sign
+- stairs
+- trees
+- trench
+- truck
+avoidable:
+- mud
+- puddle
+- rubble
+- grass
+- gravel
+yolo_to_project:
+  road: road
+  grass: grass
+  dirt: dirt
+  gravel: gravel
+  mud: mud
+  puddle: puddle
+  rubble: rubble
+  trench: trench
+  stairs: stairs
+  bushes: bushes
+  trees: trees
+  container: container
+  box: box
+  truck: truck
+  sign: sign

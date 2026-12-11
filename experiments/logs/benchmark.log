@@ -1,0 +1,16 @@
+oracle {"success_rate": 0.7233333333333334, "grounding_acc": 1.0, "collision_rate": 0.03}
+detector {"success_rate": 0.38666666666666666, "grounding_acc": 0.58, "collision_rate": 0.056666666666666664}
+rule_parser {"success_rate": 0.9566666666666667, "grounding_acc": 0.9733333333333334, "collision_rate": 0.04}
+full {"success_rate": 0.92, "grounding_acc": 0.95, "collision_rate": 0.03666666666666667}
+rgb_lang_state {"success_rate": 0.8266666666666667, "grounding_acc": 0.8933333333333333, "collision_rate": 0.06333333333333334}
+rgb_lang_map {"success_rate": 0.7433333333333333, "grounding_acc": 0.76, "collision_rate": 0.01}
+rgb_lang {"success_rate": 0.17666666666666667, "grounding_acc": 0.35, "collision_rate": 0.0}
+no_language {"success_rate": 0.44333333333333336, "grounding_acc": 0.5366666666666666, "collision_rate": 0.06666666666666667}
+gen full {'name': 'VLA (RGB + Lang + State + Map)', 'seen': 0.92, 'unseen_phrasing': 0.8366666666666667, 'unseen_vocab': 0.37333333333333335, 'unseen_lighting': 0.88}
+gen rule_parser {'name': 'Rule parser + perception + Nav2 (Baseline 3*)', 'seen': 0.9566666666666667, 'unseen_phrasing': 0.9566666666666667, 'unseen_vocab': 0.16666666666666666, 'unseen_lighting': 0.95}
+gen detector {'name': 'Detector + Nav2 (Baseline 2)', 'seen': 0.38666666666666666, 'unseen_phrasing': 0.38666666666666666, 'unseen_vocab': 0.16666666666666666, 'unseen_lighting': 0.38666666666666666}
+adapt source_pretrain {'name': 'Source model (no adaptation)', 'trainable_params': 382732, 'success_rate': 0.6633333333333333, 'success_ci95': 0.05347630780351516, 'success_D_E': 0.18, 'success_A_C_STOP': 0.905, 'violation_rate': 0.61}
+adapt adapt_frozen {'name': 'Frozen backbone, heads only', 'trainable_params': 21516, 'success_rate': 0.6466666666666666, 'success_ci95': 0.05409137070906214, 'success_D_E': 0.14, 'success_A_C_STOP': 0.9, 'violation_rate': 0.77}
+adapt adapt_lora {'name': 'LoRA r=8 + heads', 'trainable_params': 43020, 'success_rate': 0.8666666666666667, 'success_ci95': 0.038467225106672394, 'success_D_E': 0.79, 'success_A_C_STOP': 0.905, 'violation_rate': 0.11}
+adapt adapt_full {'name': 'Full fine-tune', 'trainable_params': 382732, 'success_rate': 0.9, 'success_ci95': 0.033948195828349986, 'success_D_E': 0.9, 'success_A_C_STOP': 0.8999999999999999, 'violation_rate': 0.01}
+wrote experiments/results/results.json

@@ -1,0 +1,1193 @@
+{
+ "episodes": 300,
+ "closed_loop": {
+  "oracle": {
+   "name": "Nav2 with oracle goal (Baseline 1)",
+   "n": 300,
+   "success_rate": 0.7233333333333334,
+   "reach_rate": 0.9966666666666667,
+   "grounding_acc": 1.0,
+   "collision_rate": 0.03,
+   "violation_rate": 0.74,
+   "waypoint_err_m": 0.0,
+   "per_task": {
+    "A_object": {
+     "n": 50,
+     "success_rate": 1.0,
+     "reach_rate": 1.0,
+     "grounding_acc": 1.0,
+     "collision_rate": 0.0,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.0
+    },
+    "B_attribute": {
+     "n": 50,
+     "success_rate": 0.94,
+     "reach_rate": 1.0,
+     "grounding_acc": 1.0,
+     "collision_rate": 0.06,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.0
+    },
+    "C_spatial": {
+     "n": 50,
+     "success_rate": 0.9,
+     "reach_rate": 1.0,
+     "grounding_acc": 1.0,
+     "collision_rate": 0.1,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.0
+    },
+    "D_terrain": {
+     "n": 50,
+     "success_rate": 0.2,
+     "reach_rate": 1.0,
+     "grounding_acc": 1.0,
+     "collision_rate": 0.0,
+     "violation_rate": 0.8,
+     "waypoint_err_m": 0.0
+    },
+    "E_multi": {
+     "n": 50,
+     "success_rate": 0.3,
+     "reach_rate": 0.98,
+     "grounding_acc": 1.0,
+     "collision_rate": 0.02,
+     "violation_rate": 0.68,
+     "waypoint_err_m": 0.0
+    },
+    "STOP": {
+     "n": 50,
+     "success_rate": 1.0,
+     "reach_rate": 1.0,
+     "grounding_acc": 1.0,
+     "collision_rate": 0.0,
+     "violation_rate": 0.0,
+     "waypoint_err_m": null
+    }
+   },
+   "latency_ms": 0.003685609000473333,
+   "success_ci95": 0.05062244327334431,
+   "failures": {
+    "collision (segmentation error)": 8,
+    "terrain-constraint violation": 74,
+    "did not reach goal (replan/timeout)": 1
+   }
+  },
+  "detector": {
+   "name": "Detector + Nav2 (Baseline 2)",
+   "n": 300,
+   "success_rate": 0.38666666666666666,
+   "reach_rate": 0.5833333333333334,
+   "grounding_acc": 0.58,
+   "collision_rate": 0.056666666666666664,
+   "violation_rate": 0.64,
+   "waypoint_err_m": 1.6572293572147865,
+   "per_task": {
+    "A_object": {
+     "n": 50,
+     "success_rate": 0.98,
+     "reach_rate": 1.0,
+     "grounding_acc": 1.0,
+     "collision_rate": 0.02,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.01131370849898479
+    },
+    "B_attribute": {
+     "n": 50,
+     "success_rate": 0.42,
+     "reach_rate": 0.46,
+     "grounding_acc": 0.44,
+     "collision_rate": 0.12,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 2.3375987747019966
+    },
+    "C_spatial": {
+     "n": 50,
+     "success_rate": 0.28,
+     "reach_rate": 0.28,
+     "grounding_acc": 0.28,
+     "collision_rate": 0.06,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 2.854819347058792
+    },
+    "D_terrain": {
+     "n": 50,
+     "success_rate": 0.1,
+     "reach_rate": 1.0,
+     "grounding_acc": 1.0,
+     "collision_rate": 0.08,
+     "violation_rate": 0.88,
+     "waypoint_err_m": 0.010233345472033872
+    },
+    "E_multi": {
+     "n": 50,
+     "success_rate": 0.0,
+     "reach_rate": 0.22,
+     "grounding_acc": 0.22,
+     "collision_rate": 0.02,
+     "violation_rate": 0.4,
+     "waypoint_err_m": 3.072181610342124
+    },
+    "STOP": {
+     "n": 50,
+     "success_rate": 0.54,
+     "reach_rate": 0.54,
+     "grounding_acc": 0.54,
+     "collision_rate": 0.04,
+     "violation_rate": 0.0,
+     "waypoint_err_m": null
+    }
+   },
+   "latency_ms": 0.07225606262732356,
+   "success_ci95": 0.05510767587859917,
+   "failures": {
+    "collision (segmentation error)": 4,
+    "incorrect object grounding": 102,
+    "terrain-constraint violation": 55,
+    "false GO_TO on unsatisfiable instruction": 23
+   }
+  },
+  "rule_parser": {
+   "name": "Rule parser + perception + Nav2 (Baseline 3*)",
+   "n": 300,
+   "success_rate": 0.9566666666666667,
+   "reach_rate": 1.0,
+   "grounding_acc": 0.9733333333333334,
+   "collision_rate": 0.04,
+   "violation_rate": 0.01,
+   "waypoint_err_m": 0.0437469133836216,
+   "per_task": {
+    "A_object": {
+     "n": 50,
+     "success_rate": 0.98,
+     "reach_rate": 1.0,
+     "grounding_acc": 1.0,
+     "collision_rate": 0.02,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.01131370849898479
+    },
+    "B_attribute": {
+     "n": 50,
+     "success_rate": 0.92,
+     "reach_rate": 1.0,
+     "grounding_acc": 1.0,
+     "collision_rate": 0.08,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.012231105392675894
+    },
+    "C_spatial": {
+     "n": 50,
+     "success_rate": 0.94,
+     "reach_rate": 1.0,
+     "grounding_acc": 0.96,
+     "collision_rate": 0.06,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.07150493771430061
+    },
+    "D_terrain": {
+     "n": 50,
+     "success_rate": 0.96,
+     "reach_rate": 1.0,
+     "grounding_acc": 1.0,
+     "collision_rate": 0.02,
+     "violation_rate": 0.02,
+     "waypoint_err_m": 0.004714045207910339
+    },
+    "E_multi": {
+     "n": 50,
+     "success_rate": 0.94,
+     "reach_rate": 1.0,
+     "grounding_acc": 0.94,
+     "collision_rate": 0.06,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.11897077010423636
+    },
+    "STOP": {
+     "n": 50,
+     "success_rate": 1.0,
+     "reach_rate": 1.0,
+     "grounding_acc": 0.94,
+     "collision_rate": 0.0,
+     "violation_rate": 0.0,
+     "waypoint_err_m": null
+    }
+   },
+   "latency_ms": 0.19442716096434412,
+   "success_ci95": 0.023040230194323306,
+   "failures": {
+    "collision (segmentation error)": 11,
+    "terrain-constraint violation": 1,
+    "incorrect object grounding": 1
+   }
+  },
+  "full": {
+   "name": "VLA (RGB + Lang + State + Map)",
+   "n": 300,
+   "success_rate": 0.92,
+   "reach_rate": 0.9566666666666667,
+   "grounding_acc": 0.95,
+   "collision_rate": 0.03666666666666667,
+   "violation_rate": 0.0,
+   "waypoint_err_m": 0.2110760980732338,
+   "per_task": {
+    "A_object": {
+     "n": 50,
+     "success_rate": 0.94,
+     "reach_rate": 0.94,
+     "grounding_acc": 0.94,
+     "collision_rate": 0.0,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.04588347778408688
+    },
+    "B_attribute": {
+     "n": 50,
+     "success_rate": 0.84,
+     "reach_rate": 0.96,
+     "grounding_acc": 0.98,
+     "collision_rate": 0.12,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.049038092978309175
+    },
+    "C_spatial": {
+     "n": 50,
+     "success_rate": 0.86,
+     "reach_rate": 0.88,
+     "grounding_acc": 0.86,
+     "collision_rate": 0.02,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.6277229185326584
+    },
+    "D_terrain": {
+     "n": 50,
+     "success_rate": 0.92,
+     "reach_rate": 1.0,
+     "grounding_acc": 1.0,
+     "collision_rate": 0.08,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.04863566900806142
+    },
+    "E_multi": {
+     "n": 50,
+     "success_rate": 0.96,
+     "reach_rate": 0.96,
+     "grounding_acc": 0.94,
+     "collision_rate": 0.0,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.27094801474380575
+    },
+    "STOP": {
+     "n": 50,
+     "success_rate": 1.0,
+     "reach_rate": 1.0,
+     "grounding_acc": 0.98,
+     "collision_rate": 0.0,
+     "violation_rate": 0.0,
+     "waypoint_err_m": null
+    }
+   },
+   "latency_ms": 4.227042370923868,
+   "success_ci95": 0.0306997155252835,
+   "failures": {
+    "false STOP": 4,
+    "collision (segmentation error)": 11,
+    "did not reach goal (replan/timeout)": 2,
+    "incorrect object grounding": 7
+   }
+  },
+  "rgb_lang_state": {
+   "name": "VLA w/o map (RGB + Lang + State)",
+   "n": 300,
+   "success_rate": 0.8266666666666667,
+   "reach_rate": 0.8833333333333333,
+   "grounding_acc": 0.8933333333333333,
+   "collision_rate": 0.06333333333333334,
+   "violation_rate": 0.0,
+   "waypoint_err_m": 0.529665716449832,
+   "per_task": {
+    "A_object": {
+     "n": 50,
+     "success_rate": 0.88,
+     "reach_rate": 0.92,
+     "grounding_acc": 0.92,
+     "collision_rate": 0.04,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.20592177913485182
+    },
+    "B_attribute": {
+     "n": 50,
+     "success_rate": 0.76,
+     "reach_rate": 0.84,
+     "grounding_acc": 0.92,
+     "collision_rate": 0.08,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.19716472110467428
+    },
+    "C_spatial": {
+     "n": 50,
+     "success_rate": 0.62,
+     "reach_rate": 0.7,
+     "grounding_acc": 0.72,
+     "collision_rate": 0.1,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 1.3090900327238564
+    },
+    "D_terrain": {
+     "n": 50,
+     "success_rate": 0.92,
+     "reach_rate": 1.0,
+     "grounding_acc": 1.0,
+     "collision_rate": 0.08,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.22592596166610934
+    },
+    "E_multi": {
+     "n": 50,
+     "success_rate": 0.78,
+     "reach_rate": 0.84,
+     "grounding_acc": 0.82,
+     "collision_rate": 0.08,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.6708513916600605
+    },
+    "STOP": {
+     "n": 50,
+     "success_rate": 1.0,
+     "reach_rate": 1.0,
+     "grounding_acc": 0.98,
+     "collision_rate": 0.0,
+     "violation_rate": 0.0,
+     "waypoint_err_m": null
+    }
+   },
+   "latency_ms": 3.211807091425726,
+   "success_ci95": 0.042835289017178174,
+   "failures": {
+    "false STOP": 6,
+    "did not reach goal (replan/timeout)": 15,
+    "collision (segmentation error)": 19,
+    "incorrect object grounding": 12
+   }
+  },
+  "rgb_lang_map": {
+   "name": "VLA w/o state (RGB + Lang + Map)",
+   "n": 300,
+   "success_rate": 0.7433333333333333,
+   "reach_rate": 0.7633333333333333,
+   "grounding_acc": 0.76,
+   "collision_rate": 0.01,
+   "violation_rate": 0.04,
+   "waypoint_err_m": 0.6732019884967928,
+   "per_task": {
+    "A_object": {
+     "n": 50,
+     "success_rate": 0.96,
+     "reach_rate": 0.96,
+     "grounding_acc": 0.96,
+     "collision_rate": 0.0,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.056032529794630394
+    },
+    "B_attribute": {
+     "n": 50,
+     "success_rate": 0.46,
+     "reach_rate": 0.48,
+     "grounding_acc": 0.46,
+     "collision_rate": 0.02,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 1.9438138581287239
+    },
+    "C_spatial": {
+     "n": 50,
+     "success_rate": 0.74,
+     "reach_rate": 0.76,
+     "grounding_acc": 0.76,
+     "collision_rate": 0.04,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.7564480491219014
+    },
+    "D_terrain": {
+     "n": 50,
+     "success_rate": 0.98,
+     "reach_rate": 1.0,
+     "grounding_acc": 1.0,
+     "collision_rate": 0.0,
+     "violation_rate": 0.02,
+     "waypoint_err_m": 0.05337631284642948
+    },
+    "E_multi": {
+     "n": 50,
+     "success_rate": 0.74,
+     "reach_rate": 0.8,
+     "grounding_acc": 0.8,
+     "collision_rate": 0.0,
+     "violation_rate": 0.06,
+     "waypoint_err_m": 0.5316524142441921
+    },
+    "STOP": {
+     "n": 50,
+     "success_rate": 0.58,
+     "reach_rate": 0.58,
+     "grounding_acc": 0.58,
+     "collision_rate": 0.0,
+     "violation_rate": 0.0,
+     "waypoint_err_m": null
+    }
+   },
+   "latency_ms": 4.421456238168472,
+   "success_ci95": 0.04942787997191988,
+   "failures": {
+    "false STOP": 2,
+    "incorrect object grounding": 49,
+    "collision (segmentation error)": 1,
+    "terrain-constraint violation": 4,
+    "false GO_TO on unsatisfiable instruction": 21
+   }
+  },
+  "rgb_lang": {
+   "name": "VLA RGB + Lang only",
+   "n": 300,
+   "success_rate": 0.17666666666666667,
+   "reach_rate": 0.17666666666666667,
+   "grounding_acc": 0.35,
+   "collision_rate": 0.0,
+   "violation_rate": 0.01,
+   "waypoint_err_m": 3.266144351781677,
+   "per_task": {
+    "A_object": {
+     "n": 50,
+     "success_rate": 0.04,
+     "reach_rate": 0.04,
+     "grounding_acc": 0.32,
+     "collision_rate": 0.0,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 3.0639998318177573
+    },
+    "B_attribute": {
+     "n": 50,
+     "success_rate": 0.04,
+     "reach_rate": 0.04,
+     "grounding_acc": 0.22,
+     "collision_rate": 0.0,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 3.032154947916131
+    },
+    "C_spatial": {
+     "n": 50,
+     "success_rate": 0.02,
+     "reach_rate": 0.02,
+     "grounding_acc": 0.28,
+     "collision_rate": 0.0,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 3.771857522741749
+    },
+    "D_terrain": {
+     "n": 50,
+     "success_rate": 0.04,
+     "reach_rate": 0.04,
+     "grounding_acc": 0.56,
+     "collision_rate": 0.0,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 3.398128632970063
+    },
+    "E_multi": {
+     "n": 50,
+     "success_rate": 0.06,
+     "reach_rate": 0.06,
+     "grounding_acc": 0.46,
+     "collision_rate": 0.0,
+     "violation_rate": 0.02,
+     "waypoint_err_m": 2.93459904832296
+    },
+    "STOP": {
+     "n": 50,
+     "success_rate": 0.86,
+     "reach_rate": 0.86,
+     "grounding_acc": 0.26,
+     "collision_rate": 0.0,
+     "violation_rate": 0.0,
+     "waypoint_err_m": null
+    }
+   },
+   "latency_ms": 3.583648610977061,
+   "success_ci95": 0.04315792944609454,
+   "failures": {
+    "incorrect object grounding": 122,
+    "false STOP": 29,
+    "did not reach goal (replan/timeout)": 88,
+    "terrain-constraint violation": 1,
+    "false GO_TO on unsatisfiable instruction": 7
+   }
+  },
+  "no_language": {
+   "name": "VLA w/o language (RGB + State + Map)",
+   "n": 300,
+   "success_rate": 0.44333333333333336,
+   "reach_rate": 0.47333333333333333,
+   "grounding_acc": 0.5366666666666666,
+   "collision_rate": 0.06666666666666667,
+   "violation_rate": 0.01,
+   "waypoint_err_m": 1.256519199665437,
+   "per_task": {
+    "A_object": {
+     "n": 50,
+     "success_rate": 0.22,
+     "reach_rate": 0.24,
+     "grounding_acc": 0.26,
+     "collision_rate": 0.04,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 2.307044787821845
+    },
+    "B_attribute": {
+     "n": 50,
+     "success_rate": 0.12,
+     "reach_rate": 0.14,
+     "grounding_acc": 0.24,
+     "collision_rate": 0.1,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 2.97826298893022
+    },
+    "C_spatial": {
+     "n": 50,
+     "success_rate": 0.36,
+     "reach_rate": 0.4,
+     "grounding_acc": 0.52,
+     "collision_rate": 0.08,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 1.1701543775746328
+    },
+    "D_terrain": {
+     "n": 50,
+     "success_rate": 0.8,
+     "reach_rate": 0.82,
+     "grounding_acc": 0.98,
+     "collision_rate": 0.02,
+     "violation_rate": 0.0,
+     "waypoint_err_m": 0.09576006424488183
+    },
+    "E_multi": {
+     "n": 50,
+     "success_rate": 0.66,
+     "reach_rate": 0.74,
+     "grounding_acc": 0.92,
+     "collision_rate": 0.12,
+     "violation_rate": 0.02,
+     "waypoint_err_m": 0.23759504293795744
+    },
+    "STOP": {
+     "n": 50,
+     "success_rate": 0.5,
+     "reach_rate": 0.5,
+     "grounding_acc": 0.3,
+     "collision_rate": 0.04,
+     "violation_rate": 0.0,
+     "waypoint_err_m": null
+    }
+   },
+   "latency_ms": 3.983248608794467,
+   "success_ci95": 0.05621578057080757,
+   "failures": {
+    "incorrect object grounding": 61,
+    "did not reach goal (replan/timeout)": 40,
+    "false STOP": 30,
+    "collision (segmentation error)": 10,
+    "terrain-constraint violation": 1,
+    "false GO_TO on unsatisfiable instruction": 25
+   }
+  }
+ },
+ "generalization": {
+  "full": {
+   "name": "VLA (RGB + Lang + State + Map)",
+   "seen": 0.92,
+   "unseen_phrasing": 0.8366666666666667,
+   "unseen_vocab": 0.37333333333333335,
+   "unseen_lighting": 0.88
+  },
+  "rule_parser": {
+   "name": "Rule parser + perception + Nav2 (Baseline 3*)",
+   "seen": 0.9566666666666667,
+   "unseen_phrasing": 0.9566666666666667,
+   "unseen_vocab": 0.16666666666666666,
+   "unseen_lighting": 0.95
+  },
+  "detector": {
+   "name": "Detector + Nav2 (Baseline 2)",
+   "seen": 0.38666666666666666,
+   "unseen_phrasing": 0.38666666666666666,
+   "unseen_vocab": 0.16666666666666666,
+   "unseen_lighting": 0.38666666666666666
+  }
+ },
+ "open_loop": {
+  "full": {
+   "test": {
+    "action_acc": 0.9916666666666667,
+    "grounding_acc": 0.9716666666666667,
+    "waypoint_error_m": 0.13425591850280763,
+    "avoid_exact_acc": 1.0,
+    "per_task_grounding": {
+     "A_object": 0.98,
+     "B_attribute": 0.98,
+     "C_spatial": 0.92,
+     "D_terrain": 1.0,
+     "E_multi": 0.96,
+     "STOP": 0.99
+    }
+   },
+   "test_unseen_phrasing": {
+    "action_acc": 0.9483333333333334,
+    "grounding_acc": 0.8983333333333333,
+    "waypoint_error_m": 0.2753377742767334,
+    "avoid_exact_acc": 0.9533333333333334,
+    "per_task_grounding": {
+     "A_object": 0.85,
+     "B_attribute": 0.93,
+     "C_spatial": 0.99,
+     "D_terrain": 0.75,
+     "E_multi": 0.94,
+     "STOP": 0.93
+    }
+   },
+   "test_unseen_vocab": {
+    "action_acc": 0.8183333333333334,
+    "grounding_acc": 0.5583333333333333,
+    "waypoint_error_m": 1.5804314880371093,
+    "avoid_exact_acc": 0.6733333333333333,
+    "per_task_grounding": {
+     "A_object": 0.42,
+     "B_attribute": 0.28,
+     "C_spatial": 0.43,
+     "D_terrain": 0.64,
+     "E_multi": 0.78,
+     "STOP": 0.8
+    }
+   },
+   "test_unseen_lighting": {
+    "action_acc": 0.9766666666666667,
+    "grounding_acc": 0.94,
+    "waypoint_error_m": 0.20266905403137206,
+    "avoid_exact_acc": 1.0,
+    "per_task_grounding": {
+     "A_object": 0.98,
+     "B_attribute": 0.91,
+     "C_spatial": 0.91,
+     "D_terrain": 1.0,
+     "E_multi": 0.94,
+     "STOP": 0.9
+    }
+   },
+   "params": 382732
+  },
+  "rgb_lang_state": {
+   "test": {
+    "action_acc": 0.9716666666666667,
+    "grounding_acc": 0.8733333333333333,
+    "waypoint_error_m": 0.5260662612915039,
+    "avoid_exact_acc": 1.0,
+    "per_task_grounding": {
+     "A_object": 0.86,
+     "B_attribute": 0.94,
+     "C_spatial": 0.82,
+     "D_terrain": 0.93,
+     "E_multi": 0.73,
+     "STOP": 0.96
+    }
+   },
+   "test_unseen_phrasing": {
+    "action_acc": 0.9516666666666667,
+    "grounding_acc": 0.8133333333333334,
+    "waypoint_error_m": 0.7978813781738281,
+    "avoid_exact_acc": 0.9266666666666666,
+    "per_task_grounding": {
+     "A_object": 0.82,
+     "B_attribute": 0.86,
+     "C_spatial": 0.77,
+     "D_terrain": 0.7,
+     "E_multi": 0.78,
+     "STOP": 0.95
+    }
+   },
+   "test_unseen_vocab": {
+    "action_acc": 0.8466666666666667,
+    "grounding_acc": 0.545,
+    "waypoint_error_m": 1.8142832183837891,
+    "avoid_exact_acc": 0.785,
+    "per_task_grounding": {
+     "A_object": 0.42,
+     "B_attribute": 0.24,
+     "C_spatial": 0.48,
+     "D_terrain": 0.66,
+     "E_multi": 0.64,
+     "STOP": 0.83
+    }
+   },
+   "test_unseen_lighting": {
+    "action_acc": 0.9166666666666666,
+    "grounding_acc": 0.72,
+    "waypoint_error_m": 1.2124504089355468,
+    "avoid_exact_acc": 1.0,
+    "per_task_grounding": {
+     "A_object": 0.68,
+     "B_attribute": 0.64,
+     "C_spatial": 0.67,
+     "D_terrain": 0.79,
+     "E_multi": 0.71,
+     "STOP": 0.83
+    }
+   },
+   "params": 322636
+  },
+  "rgb_lang_map": {
+   "test": {
+    "action_acc": 0.9366666666666666,
+    "grounding_acc": 0.7416666666666667,
+    "waypoint_error_m": 0.7451384582519531,
+    "avoid_exact_acc": 1.0,
+    "per_task_grounding": {
+     "A_object": 0.98,
+     "B_attribute": 0.44,
+     "C_spatial": 0.62,
+     "D_terrain": 1.0,
+     "E_multi": 0.77,
+     "STOP": 0.64
+    }
+   },
+   "test_unseen_phrasing": {
+    "action_acc": 0.85,
+    "grounding_acc": 0.6283333333333333,
+    "waypoint_error_m": 0.9631531066894531,
+    "avoid_exact_acc": 0.8133333333333334,
+    "per_task_grounding": {
+     "A_object": 0.87,
+     "B_attribute": 0.42,
+     "C_spatial": 0.72,
+     "D_terrain": 0.61,
+     "E_multi": 0.69,
+     "STOP": 0.46
+    }
+   },
+   "test_unseen_vocab": {
+    "action_acc": 0.6883333333333334,
+    "grounding_acc": 0.375,
+    "waypoint_error_m": 2.077844482421875,
+    "avoid_exact_acc": 0.7666666666666667,
+    "per_task_grounding": {
+     "A_object": 0.1,
+     "B_attribute": 0.07,
+     "C_spatial": 0.18,
+     "D_terrain": 0.54,
+     "E_multi": 0.58,
+     "STOP": 0.78
+    }
+   },
+   "test_unseen_lighting": {
+    "action_acc": 0.9333333333333333,
+    "grounding_acc": 0.7516666666666667,
+    "waypoint_error_m": 0.7247057800292969,
+    "avoid_exact_acc": 1.0,
+    "per_task_grounding": {
+     "A_object": 0.99,
+     "B_attribute": 0.39,
+     "C_spatial": 0.73,
+     "D_terrain": 1.0,
+     "E_multi": 0.79,
+     "STOP": 0.61
+    }
+   },
+   "params": 403612
+  },
+  "rgb_lang": {
+   "test": {
+    "action_acc": 0.7916666666666666,
+    "grounding_acc": 0.095,
+    "waypoint_error_m": 3.3120525512695314,
+    "avoid_exact_acc": 1.0,
+    "per_task_grounding": {
+     "A_object": 0.04,
+     "B_attribute": 0.03,
+     "C_spatial": 0.06,
+     "D_terrain": 0.04,
+     "E_multi": 0.06,
+     "STOP": 0.34
+    }
+   },
+   "test_unseen_phrasing": {
+    "action_acc": 0.815,
+    "grounding_acc": 0.09666666666666666,
+    "waypoint_error_m": 3.277739471435547,
+    "avoid_exact_acc": 0.9916666666666667,
+    "per_task_grounding": {
+     "A_object": 0.02,
+     "B_attribute": 0.02,
+     "C_spatial": 0.08,
+     "D_terrain": 0.08,
+     "E_multi": 0.08,
+     "STOP": 0.3
+    }
+   },
+   "test_unseen_vocab": {
+    "action_acc": 0.7916666666666666,
+    "grounding_acc": 0.08666666666666667,
+    "waypoint_error_m": 3.2867720947265626,
+    "avoid_exact_acc": 0.7633333333333333,
+    "per_task_grounding": {
+     "A_object": 0.03,
+     "B_attribute": 0.02,
+     "C_spatial": 0.02,
+     "D_terrain": 0.05,
+     "E_multi": 0.02,
+     "STOP": 0.38
+    }
+   },
+   "test_unseen_lighting": {
+    "action_acc": 0.7883333333333333,
+    "grounding_acc": 0.07666666666666666,
+    "waypoint_error_m": 3.0130951538085937,
+    "avoid_exact_acc": 1.0,
+    "per_task_grounding": {
+     "A_object": 0.05,
+     "B_attribute": 0.05,
+     "C_spatial": 0.03,
+     "D_terrain": 0.02,
+     "E_multi": 0.08,
+     "STOP": 0.23
+    }
+   },
+   "params": 343516
+  },
+  "no_language": {
+   "test": {
+    "action_acc": 0.805,
+    "grounding_acc": 0.555,
+    "waypoint_error_m": 1.2810285491943358,
+    "avoid_exact_acc": 0.9916666666666667,
+    "per_task_grounding": {
+     "A_object": 0.24,
+     "B_attribute": 0.3,
+     "C_spatial": 0.57,
+     "D_terrain": 0.95,
+     "E_multi": 0.91,
+     "STOP": 0.36
+    }
+   },
+   "test_unseen_phrasing": {
+    "action_acc": 0.8,
+    "grounding_acc": 0.5316666666666666,
+    "waypoint_error_m": 1.2660213623046874,
+    "avoid_exact_acc": 0.9966666666666667,
+    "per_task_grounding": {
+     "A_object": 0.18,
+     "B_attribute": 0.37,
+     "C_spatial": 0.49,
+     "D_terrain": 0.94,
+     "E_multi": 0.9,
+     "STOP": 0.31
+    }
+   },
+   "test_unseen_vocab": {
+    "action_acc": 0.795,
+    "grounding_acc": 0.5316666666666666,
+    "waypoint_error_m": 1.2648104248046874,
+    "avoid_exact_acc": 0.9883333333333333,
+    "per_task_grounding": {
+     "A_object": 0.2,
+     "B_attribute": 0.28,
+     "C_spatial": 0.49,
+     "D_terrain": 0.98,
+     "E_multi": 0.91,
+     "STOP": 0.33
+    }
+   },
+   "test_unseen_lighting": {
+    "action_acc": 0.8133333333333334,
+    "grounding_acc": 0.5566666666666666,
+    "waypoint_error_m": 1.331621078491211,
+    "avoid_exact_acc": 0.985,
+    "per_task_grounding": {
+     "A_object": 0.24,
+     "B_attribute": 0.27,
+     "C_spatial": 0.56,
+     "D_terrain": 0.98,
+     "E_multi": 0.91,
+     "STOP": 0.38
+    }
+   },
+   "params": 247948
+  },
+  "source_pretrain": {
+   "test": {
+    "action_acc": 0.935,
+    "grounding_acc": 0.9,
+    "waypoint_error_m": 0.22523212051391603,
+    "avoid_exact_acc": 0.6666666666666666,
+    "per_task_grounding": {
+     "A_object": 0.98,
+     "B_attribute": 1.0,
+     "C_spatial": 0.9,
+     "D_terrain": 0.66,
+     "E_multi": 0.9,
+     "STOP": 0.96
+    }
+   },
+   "test_unseen_phrasing": {
+    "action_acc": 0.7916666666666666,
+    "grounding_acc": 0.6333333333333333,
+    "waypoint_error_m": 1.186046615600586,
+    "avoid_exact_acc": 0.6666666666666666,
+    "per_task_grounding": {
+     "A_object": 0.54,
+     "B_attribute": 0.52,
+     "C_spatial": 0.83,
+     "D_terrain": 0.22,
+     "E_multi": 0.78,
+     "STOP": 0.91
+    }
+   },
+   "test_unseen_vocab": {
+    "action_acc": 0.5016666666666667,
+    "grounding_acc": 0.3233333333333333,
+    "waypoint_error_m": 2.0493348388671877,
+    "avoid_exact_acc": 0.6666666666666666,
+    "per_task_grounding": {
+     "A_object": 0.41,
+     "B_attribute": 0.2,
+     "C_spatial": 0.13,
+     "D_terrain": 0.09,
+     "E_multi": 0.21,
+     "STOP": 0.9
+    }
+   },
+   "test_unseen_lighting": {
+    "action_acc": 0.915,
+    "grounding_acc": 0.855,
+    "waypoint_error_m": 0.3700614776611328,
+    "avoid_exact_acc": 0.6666666666666666,
+    "per_task_grounding": {
+     "A_object": 0.94,
+     "B_attribute": 0.82,
+     "C_spatial": 0.89,
+     "D_terrain": 0.68,
+     "E_multi": 0.86,
+     "STOP": 0.94
+    }
+   },
+   "params": 382732
+  },
+  "adapt_frozen": {
+   "test": {
+    "action_acc": 0.97,
+    "grounding_acc": 0.94,
+    "waypoint_error_m": 0.1824368095397949,
+    "avoid_exact_acc": 0.6666666666666666,
+    "per_task_grounding": {
+     "A_object": 0.98,
+     "B_attribute": 1.0,
+     "C_spatial": 0.9,
+     "D_terrain": 0.91,
+     "E_multi": 0.92,
+     "STOP": 0.93
+    }
+   },
+   "test_unseen_phrasing": {
+    "action_acc": 0.8366666666666667,
+    "grounding_acc": 0.6983333333333334,
+    "waypoint_error_m": 0.8190711288452148,
+    "avoid_exact_acc": 0.6633333333333333,
+    "per_task_grounding": {
+     "A_object": 0.65,
+     "B_attribute": 0.55,
+     "C_spatial": 0.9,
+     "D_terrain": 0.4,
+     "E_multi": 0.87,
+     "STOP": 0.82
+    }
+   },
+   "test_unseen_vocab": {
+    "action_acc": 0.6016666666666667,
+    "grounding_acc": 0.39666666666666667,
+    "waypoint_error_m": 1.5954857177734374,
+    "avoid_exact_acc": 0.6666666666666666,
+    "per_task_grounding": {
+     "A_object": 0.44,
+     "B_attribute": 0.23,
+     "C_spatial": 0.26,
+     "D_terrain": 0.16,
+     "E_multi": 0.44,
+     "STOP": 0.85
+    }
+   },
+   "test_unseen_lighting": {
+    "action_acc": 0.9616666666666667,
+    "grounding_acc": 0.8983333333333333,
+    "waypoint_error_m": 0.371427490234375,
+    "avoid_exact_acc": 0.6666666666666666,
+    "per_task_grounding": {
+     "A_object": 0.98,
+     "B_attribute": 0.89,
+     "C_spatial": 0.88,
+     "D_terrain": 0.87,
+     "E_multi": 0.85,
+     "STOP": 0.92
+    }
+   },
+   "params": 382732
+  },
+  "adapt_lora": {
+   "test": {
+    "action_acc": 0.99,
+    "grounding_acc": 0.9583333333333334,
+    "waypoint_error_m": 0.20390055084228514,
+    "avoid_exact_acc": 0.805,
+    "per_task_grounding": {
+     "A_object": 0.97,
+     "B_attribute": 0.99,
+     "C_spatial": 0.9,
+     "D_terrain": 1.0,
+     "E_multi": 0.91,
+     "STOP": 0.98
+    }
+   },
+   "test_unseen_phrasing": {
+    "action_acc": 0.8366666666666667,
+    "grounding_acc": 0.6683333333333333,
+    "waypoint_error_m": 1.0868171997070313,
+    "avoid_exact_acc": 0.7566666666666667,
+    "per_task_grounding": {
+     "A_object": 0.53,
+     "B_attribute": 0.53,
+     "C_spatial": 0.84,
+     "D_terrain": 0.44,
+     "E_multi": 0.81,
+     "STOP": 0.86
+    }
+   },
+   "test_unseen_vocab": {
+    "action_acc": 0.7616666666666667,
+    "grounding_acc": 0.49666666666666665,
+    "waypoint_error_m": 1.734414535522461,
+    "avoid_exact_acc": 0.6933333333333334,
+    "per_task_grounding": {
+     "A_object": 0.43,
+     "B_attribute": 0.22,
+     "C_spatial": 0.18,
+     "D_terrain": 0.57,
+     "E_multi": 0.72,
+     "STOP": 0.86
+    }
+   },
+   "test_unseen_lighting": {
+    "action_acc": 0.965,
+    "grounding_acc": 0.9133333333333333,
+    "waypoint_error_m": 0.3183799476623535,
+    "avoid_exact_acc": 0.81,
+    "per_task_grounding": {
+     "A_object": 0.97,
+     "B_attribute": 0.84,
+     "C_spatial": 0.88,
+     "D_terrain": 0.99,
+     "E_multi": 0.9,
+     "STOP": 0.9
+    }
+   },
+   "params": 404236
+  },
+  "adapt_full": {
+   "test": {
+    "action_acc": 0.9933333333333333,
+    "grounding_acc": 0.9733333333333334,
+    "waypoint_error_m": 0.13468259620666503,
+    "avoid_exact_acc": 1.0,
+    "per_task_grounding": {
+     "A_object": 0.99,
+     "B_attribute": 0.99,
+     "C_spatial": 0.93,
+     "D_terrain": 1.0,
+     "E_multi": 0.95,
+     "STOP": 0.98
+    }
+   },
+   "test_unseen_phrasing": {
+    "action_acc": 0.7983333333333333,
+    "grounding_acc": 0.6533333333333333,
+    "waypoint_error_m": 1.1066618194580078,
+    "avoid_exact_acc": 0.755,
+    "per_task_grounding": {
+     "A_object": 0.54,
+     "B_attribute": 0.5,
+     "C_spatial": 0.85,
+     "D_terrain": 0.29,
+     "E_multi": 0.81,
+     "STOP": 0.93
+    }
+   },
+   "test_unseen_vocab": {
+    "action_acc": 0.74,
+    "grounding_acc": 0.5066666666666667,
+    "waypoint_error_m": 1.658816390991211,
+    "avoid_exact_acc": 0.765,
+    "per_task_grounding": {
+     "A_object": 0.4,
+     "B_attribute": 0.2,
+     "C_spatial": 0.14,
+     "D_terrain": 0.69,
+     "E_multi": 0.72,
+     "STOP": 0.89
+    }
+   },
+   "test_unseen_lighting": {
+    "action_acc": 0.9666666666666667,
+    "grounding_acc": 0.9333333333333333,
+    "waypoint_error_m": 0.19197403717041014,
+    "avoid_exact_acc": 1.0,
+    "per_task_grounding": {
+     "A_object": 0.97,
+     "B_attribute": 0.84,
+     "C_spatial": 0.91,
+     "D_terrain": 1.0,
+     "E_multi": 0.92,
+     "STOP": 0.96
+    }
+   },
+   "params": 382732
+  }
+ },
+ "adaptation": {
+  "source_pretrain": {
+   "name": "Source model (no adaptation)",
+   "trainable_params": 382732,
+   "success_rate": 0.6633333333333333,
+   "success_ci95": 0.05347630780351516,
+   "success_D_E": 0.18,
+   "success_A_C_STOP": 0.905,
+   "violation_rate": 0.61
+  },
+  "adapt_frozen": {
+   "name": "Frozen backbone, heads only",
+   "trainable_params": 21516,
+   "success_rate": 0.6466666666666666,
+   "success_ci95": 0.05409137070906214,
+   "success_D_E": 0.14,
+   "success_A_C_STOP": 0.9,
+   "violation_rate": 0.77
+  },
+  "adapt_lora": {
+   "name": "LoRA r=8 + heads",
+   "trainable_params": 43020,
+   "success_rate": 0.8666666666666667,
+   "success_ci95": 0.038467225106672394,
+   "success_D_E": 0.79,
+   "success_A_C_STOP": 0.905,
+   "violation_rate": 0.11
+  },
+  "adapt_full": {
+   "name": "Full fine-tune",
+   "trainable_params": 382732,
+   "success_rate": 0.9,
+   "success_ci95": 0.033948195828349986,
+   "success_D_E": 0.9,
+   "success_A_C_STOP": 0.8999999999999999,
+   "violation_rate": 0.01
+  }
+ }
+}

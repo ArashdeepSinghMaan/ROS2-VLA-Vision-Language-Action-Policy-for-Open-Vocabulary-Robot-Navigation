@@ -1,0 +1,36 @@
+output_dir: checkpoints
+
+data:
+  train: dataset/train.npz
+  val: dataset/val.npz
+
+model:
+  backbone: vla_lite_transformer   # from-scratch stand-in for a pretrained VLM (see README §39)
+  d: 64
+  layers: 3
+  heads: 4
+  ffn: 128
+
+lora:
+  r: 8
+  alpha: 16
+
+training:
+  seed: 42
+  batch_size: 64
+  learning_rate: 1.0e-3
+  weight_decay: 0.01
+  epochs: 8
+  map_noise_aug: 0.03   # resample semantic-map label noise per batch
+  threads: 2
+
+loss:
+  w_action: 1.0
+  w_waypoint: 1.0
+  w_avoid: 1.0
+  w_yaw: 0.5
+  w_offset: 2.0
+
+action:
+  type: waypoint
+  dimensions: 3

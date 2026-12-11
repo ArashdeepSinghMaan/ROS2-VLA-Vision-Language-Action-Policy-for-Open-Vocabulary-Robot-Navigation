@@ -1,0 +1,8 @@
+checkpoint: checkpoints/full/best.pt
+avoid_threshold: 0.5
+decision_rate_hz: 1.0
+replan_every_cells: 6
+safety:
+  workspace: [0.0, 0.0, 8.0, 8.0]
+  snap_radius_cells: 6
+  min_confidence: 0.0

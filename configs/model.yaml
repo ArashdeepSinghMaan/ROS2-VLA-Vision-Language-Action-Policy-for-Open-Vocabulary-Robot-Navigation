@@ -1,0 +1,11 @@
+# VLA-Lite policy architecture (see vla/models/). Mirrors the `model` block in training.yaml.
+d: 64
+layers: 3
+heads: 4
+ffn: 128
+tokens: {cls: 1, waypoint_queries: 64, image: 36, language: 20, state: 1, map: 64}
+inputs:
+  image: [3, 96, 96]   # uint8, robot-centred heading-aligned view
+  semmap: [32, 32]     # class ids, 0.25 m cells
+  state: [x, y, yaw, v, w]
+outputs: [action_type(GO_TO|STOP), avoid_classes(5, multi-label), waypoint(x, y, yaw)]

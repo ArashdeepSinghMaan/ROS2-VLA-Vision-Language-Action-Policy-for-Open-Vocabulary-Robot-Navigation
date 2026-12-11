@@ -1,0 +1,5 @@
+planner: astar_8_connected     # Nav2-lite in the benchmark; Nav2 Smac2D on the robot
+costmap_source: semantic_map   # + language avoid-classes as lethal
+semantic_map_noise: 0.03       # per-cell label-flip probability in the benchmark
+success_radius_m: 0.75
+max_steps: 90

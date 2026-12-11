@@ -1,0 +1,9 @@
+[rgb_lang_map] params=403,612 trainable=403,612 flags={'use_image': True, 'use_language': True, 'use_state': False, 'use_map': True}
+{"epoch": 1, "train_loss": 2.5065804105758667, "action_acc": 0.8333333333333334, "grounding_acc": 0.4633333333333333, "waypoint_error_m": 1.5990849151611328, "avoid_exact_acc": 0.6666666666666666, "elapsed_s": 149.3}
+{"epoch": 2, "train_loss": 1.3929318738937377, "action_acc": 0.8766666666666667, "grounding_acc": 0.5233333333333333, "waypoint_error_m": 1.6362010803222655, "avoid_exact_acc": 1.0, "elapsed_s": 296.2}
+{"epoch": 3, "train_loss": 1.1036701813697816, "action_acc": 0.9333333333333333, "grounding_acc": 0.71, "waypoint_error_m": 0.9367578887939453, "avoid_exact_acc": 1.0, "elapsed_s": 445.5}
+{"epoch": 4, "train_loss": 0.7703553926467895, "action_acc": 0.9366666666666666, "grounding_acc": 0.7533333333333333, "waypoint_error_m": 0.8218318176269531, "avoid_exact_acc": 1.0, "elapsed_s": 594.3}
+{"epoch": 5, "train_loss": 0.7014284339904785, "action_acc": 0.93, "grounding_acc": 0.7533333333333333, "waypoint_error_m": 0.7231334838867187, "avoid_exact_acc": 1.0, "elapsed_s": 743.9}
+{"epoch": 6, "train_loss": 0.6597087556362152, "action_acc": 0.93, "grounding_acc": 0.7466666666666667, "waypoint_error_m": 0.7333979873657227, "avoid_exact_acc": 1.0, "elapsed_s": 895.4}
+{"epoch": 7, "train_loss": 0.6202479193210602, "action_acc": 0.9233333333333333, "grounding_acc": 0.7466666666666667, "waypoint_error_m": 0.7281886444091797, "avoid_exact_acc": 1.0, "elapsed_s": 1047.8}
+{"epoch": 8, "train_loss": 0.603779337310791, "action_acc": 0.92, "grounding_acc": 0.7433333333333333, "waypoint_error_m": 0.7078421783447265, "avoid_exact_acc": 1.0, "elapsed_s": 1197.0}
