@@ -1,0 +1,7 @@
+services:
+  vla:
+    build: {context: .., dockerfile: docker/Dockerfile}
+    network_mode: host
+    environment: [DISPLAY]
+    volumes: ["/tmp/.X11-unix:/tmp/.X11-unix", "../checkpoints:/ws/checkpoints"]
+    command: bash -lc "source ros2_ws/install/setup.bash && ros2 launch vla_ros vla.launch.py"

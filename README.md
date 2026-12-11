@@ -12,6 +12,11 @@
 [![CUDA](https://img.shields.io/badge/CUDA-12.x-green)](https://developer.nvidia.com/cuda-toolkit)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
+> **Status (Dec 2026):** the full pipeline (dataset → VLA training → closed-loop navigation → baselines / ablations →
+> ONNX export) is implemented and benchmarked in the bundled **VLA-Lite** simulator. The full model reaches **92.0 % strict
+> closed-loop success** (300 episodes) vs 38.7 % for detector + Nav2, with **0 % terrain-constraint violations**.
+> ROS 2 / Gazebo / Jetson integration code is written but not yet run. See [§39 Results](#39-results).
+
 ---
 
 ## Overview
@@ -1035,6 +1040,13 @@ Terrain:
 
 ---
 
+> **Implementation note:** the reported experiments run in **VLA-Lite**, a 2D semantic-terrain simulator
+> (`vla/sim/world.py`). It reproduces the policy's inputs: a robot-centred RGB view, a noisy semantic grid map,
+> robot state, instructions and expert demonstrations. It runs thousands of closed-loop episodes on a CPU.
+> The Gazebo world in `ros2_ws/src/simulation/` is the next step.
+
+---
+
 # 22. Domain Randomization
 
 To reduce the simulation-to-real gap:
@@ -1494,90 +1506,38 @@ This is important for turning a demonstration project into a research-quality sy
 
 # 31. Repository Structure
 
-Recommended final repository:
+Actual layout of this repository:
 
 ```text
 ROS2-VLA-Navigation/
-│
-├── README.md
-├── LICENSE
-├── requirements.txt
-├── environment.yml
-├── docker/
-│   ├── Dockerfile
-│   └── docker-compose.yml
-│
-├── configs/
-│   ├── model.yaml
-│   ├── training.yaml
-│   ├── inference.yaml
-│   └── navigation.yaml
-│
+├── README.md, LICENSE, requirements.txt, environment.yml
+├── docker/                    Dockerfile (ROS 2 Humble + Nav2 + ros_gz), docker-compose.yml
+├── configs/                   training.yaml, model.yaml, inference.yaml, navigation.yaml, classes.yaml
 ├── vla/
-│   ├── models/
-│   │   ├── backbone.py
-│   │   ├── vision_encoder.py
-│   │   ├── language_encoder.py
-│   │   └── action_head.py
-│   │
-│   ├── training/
-│   │   ├── train.py
-│   │   ├── dataset.py
-│   │   ├── losses.py
-│   │   └── trainer.py
-│   │
-│   ├── inference/
-│   │   ├── inference.py
-│   │   └── policy.py
-│   │
-│   └── utils/
-│
-├── ros2_ws/
-│   └── src/
-│       ├── vla_ros/
-│       ├── vla_navigation/
-│       ├── semantic_perception/
-│       └── robot_interfaces/
-│
-├── dataset_tools/
-│   ├── collect.py
-│   ├── convert.py
-│   ├── validate.py
-│   └── generate_instructions.py
-│
-├── simulation/
-│   ├── worlds/
-│   ├── models/
-│   ├── launch/
-│   └── scripts/
-│
-├── evaluation/
-│   ├── evaluate_grounding.py
-│   ├── evaluate_navigation.py
-│   ├── evaluate_latency.py
-│   └── benchmark.py
-│
-├── deployment/
-│   ├── export_onnx.py
-│   ├── build_engine.sh
-│   └── jetson/
-│
-├── experiments/
-│   ├── baseline/
-│   ├── ablations/
-│   └── results/
-│
-├── docs/
-│   ├── architecture.md
-│   ├── dataset.md
-│   ├── training.md
-│   └── deployment.md
-│
-└── assets/
-    ├── architecture.png
-    ├── demo.gif
-    └── results/
+│   ├── sim/                   world.py (VLA-Lite simulator), planner.py (A* Nav2 stand-in),
+│   │                          language.py (instructions + held-out splits), expert.py (demonstrations)
+│   ├── models/                vision_encoder.py (ego CNN, BEV warp, map, state), language_encoder.py,
+│   │                          backbone.py, action_head.py, lora.py, vla_policy.py
+│   ├── training/              train.py, dataset.py, losses.py, metrics.py
+│   └── inference/             inference.py (CLI), policy.py (runtime agent), safety.py (validation layer)
+├── ros2_ws/src/
+│   ├── robot_interfaces/      msg/VlaAction.msg, msg/SemanticGrid.msg
+│   ├── vla_ros/               vla_node (policy node), launch/vla.launch.py
+│   ├── vla_navigation/        action_adapter (safety + NavigateToPose), nav2 params, launch
+│   ├── semantic_perception/   YOLO11-Seg mapping node, camera-to-grid projection
+│   └── simulation/            worlds/vla_terrain.sdf, gazebo/robot launch files
+├── dataset_tools/             collect.py, validate.py, convert.py, generate_instructions.py
+├── evaluation/                closed_loop.py, baselines.py, benchmark.py, evaluate_navigation.py,
+│                              evaluate_grounding.py, evaluate_latency.py
+├── deployment/                export_onnx.py, build_engine.sh, jetson/
+├── experiments/               scripts/ (run_all_training.sh, plot_episodes.py), logs/, results/
+├── checkpoints/               trained models used in §39 (best.pt + train_log.json per run)
+├── docs/                      architecture.md, dataset.md, training.md, deployment.md
+├── tests/                     test_core.py
+└── assets/                    demo_episode.png, inference_example.png
 ```
+
+The `dataset/` folder is not shipped; regenerate it with `python dataset_tools/collect.py` (deterministic seeds).
 
 ---
 
@@ -1585,16 +1545,21 @@ ROS2-VLA-Navigation/
 
 ## Requirements
 
-Recommended development machine:
+Benchmark, training and evaluation (CPU is enough; a GPU speeds up training):
+
+```text
+Python 3.10+
+PyTorch 2.x
+OpenCV, NumPy, PyYAML, Matplotlib, ONNX, ONNX Runtime
+```
+
+Full robotics stack:
 
 ```text
 Ubuntu 22.04
-NVIDIA GPU
-CUDA 12.x
-Python 3.10+
-ROS 2 Humble
-Gazebo Harmonic
-PyTorch 2.x
+ROS 2 Humble + Nav2
+Gazebo Harmonic (ros_gz)
+NVIDIA GPU + CUDA 12.x (optional)
 ```
 
 Clone repository:
@@ -1617,6 +1582,7 @@ Install Python dependencies:
 
 ```bash
 pip install -r requirements.txt
+python -m pytest -q tests        # 9 unit tests: simulator, planner, safety layer, model, LoRA, projection
 ```
 
 Build ROS 2 workspace:
@@ -1629,11 +1595,17 @@ source /opt/ros/humble/setup.bash
 colcon build --symlink-install
 
 source install/setup.bash
+
+export PYTHONPATH=$PYTHONPATH:$(pwd)/..   # nodes import the vla core library
 ```
 
 ---
 
 # 33. Running Simulation
+
+**VLA-Lite (2D benchmark, no ROS needed):** see §35–38. All reported results use it.
+
+**Gazebo + ROS 2** (packages and launch files are included but have not been run yet):
 
 Launch Gazebo:
 
@@ -1641,7 +1613,7 @@ Launch Gazebo:
 ros2 launch simulation gazebo.launch.py
 ```
 
-Launch robot:
+Launch robot (topic bridge; spawn your robot model alongside):
 
 ```bash
 ros2 launch simulation robot.launch.py
@@ -1653,16 +1625,16 @@ Launch Nav2:
 ros2 launch vla_navigation navigation.launch.py
 ```
 
-Launch perception:
+Launch perception (YOLO11-Seg + depth projection → `/semantic_map`):
 
 ```bash
 ros2 launch semantic_perception perception.launch.py
 ```
 
-Launch VLA:
+Launch VLA (policy node + safety/action adapter → Nav2 `NavigateToPose`):
 
 ```bash
-ros2 launch vla_ros vla.launch.py
+ros2 launch vla_ros vla.launch.py checkpoint:=checkpoints/full/best.pt
 ```
 
 ---
@@ -1672,7 +1644,7 @@ ros2 launch vla_ros vla.launch.py
 Send a language instruction:
 
 ```bash
-ros2 topic pub \
+ros2 topic pub --once \
     /instruction \
     std_msgs/msg/String \
     "{data: 'Go to the red container near the stairs.'}"
@@ -1681,65 +1653,72 @@ ros2 topic pub \
 The expected pipeline is:
 
 ```text
-Instruction
-     │
-     ▼
-VLA
-     │
-     ▼
-Target grounding
-     │
-     ▼
-Waypoint
-     │
-     ▼
-Nav2
-     │
-     ▼
-Robot
+/instruction ─► vla_node ─► /vla/action (robot_interfaces/VlaAction)
+                                │
+                                ▼
+                 action_adapter: SafetyValidator ─► Nav2 NavigateToPose
+                                │                      │
+                                ▼                      ▼
+                     /vla/avoid_classes             /cmd_vel ─► Robot
 ```
 
 ---
 
 # 35. Training
 
-Prepare the dataset:
+Generate and validate the dataset:
 
 ```bash
-python dataset_tools/validate.py \
-    --dataset ./dataset
+python dataset_tools/collect.py --out dataset --train-scenes 20000     # ~2.5 min on 2 cores
+python dataset_tools/validate.py --dataset dataset
+python dataset_tools/generate_instructions.py --per-task 3             # inspect language splits
 ```
 
-Convert the dataset:
+Convert to the per-episode folder layout (§13) and back:
 
 ```bash
-python dataset_tools/convert.py \
-    --input ./dataset \
-    --output ./processed_dataset
+python dataset_tools/convert.py --input dataset/train.npz --output dataset_episodes --to-episodes 100
+python dataset_tools/convert.py --input dataset_episodes --output dataset/custom.npz --to-npz
 ```
 
-Start fine-tuning:
+Start training:
 
 ```bash
-python vla/training/train.py \
-    --config configs/training.yaml
+python vla/training/train.py --config configs/training.yaml --name full
+python vla/training/train.py --config configs/training.yaml --name rgb_lang_state --no-map   # ablation
+bash experiments/scripts/run_all_training.sh        # every model in §39 (~1.5 h on 2 CPU cores)
 ```
 
-Example configuration:
+Configuration used for the reported results (`configs/training.yaml`):
 
 ```yaml
 model:
-  backbone: pretrained_vlm
-  use_lora: true
+  backbone: vla_lite_transformer   # from scratch (no pretrained VLM reachable)
+  d: 64
+  layers: 3
+  heads: 4
+  ffn: 128
+
+lora:
+  r: 8
+  alpha: 16
 
 training:
-  batch_size: 8
-  learning_rate: 2e-5
-  epochs: 10
+  seed: 42
+  batch_size: 64
+  learning_rate: 1.0e-3            # one-cycle, AdamW, weight decay 0.01
+  epochs: 8
+  map_noise_aug: 0.03              # resample semantic-map label noise per batch
 
 action:
   type: waypoint
   dimensions: 3
+```
+
+LoRA adaptation from an existing checkpoint:
+
+```bash
+python vla/training/train.py --name adapt_lora --init checkpoints/source_pretrain/best.pt --adapt lora --epochs 3
 ```
 
 ---
@@ -1750,28 +1729,35 @@ Run standalone inference:
 
 ```bash
 python vla/inference/inference.py \
-    --checkpoint checkpoints/best \
-    --image test.jpg \
-    --instruction "Go to the red container."
+    --checkpoint checkpoints/full/best.pt \
+    --task E_multi --seed 1 \
+    --save-image assets/inference_example.png
 ```
 
-Expected output:
+Actual output:
 
 ```text
 Instruction:
-Go to the red container.
+Navigate to the green truck next to the stairs while avoiding the puddle.
 
 Predicted action:
 GO_TO
 
 Waypoint:
-x = 7.24
-y = 5.08
-yaw = 1.52
+x = 1.18
+y = 1.52
+yaw = -2.67
+
+Avoid classes:
+['puddle']
 
 Confidence:
-0.87
+1.00
+
+[ground truth target: green truck at x=1.25, y=1.50]
 ```
+
+Pass `--instruction "..."` to use your own instruction in the simulated scene.
 
 ---
 
@@ -1780,7 +1766,7 @@ Confidence:
 Run:
 
 ```bash
-ros2 run vla_ros vla_node
+ros2 run vla_ros vla_node --ros-args -p checkpoint:=checkpoints/full/best.pt
 ```
 
 Inspect output:
@@ -1789,35 +1775,42 @@ Inspect output:
 ros2 topic echo /vla/action
 ```
 
-Example:
+Message format (`robot_interfaces/msg/VlaAction`):
 
 ```text
 action: GO_TO
-x: 7.24
-y: 5.08
-yaw: 1.52
+x: 1.18
+y: 1.52
+yaw: -2.67
+avoid_classes: [puddle]
+confidence: 1.0
 ```
 
 ---
 
 # 38. Evaluation
 
-Run the navigation benchmark:
+Run the full benchmark (baselines, ablations, generalization, adaptation, failure analysis → `experiments/results/`):
 
 ```bash
-python evaluation/evaluate_navigation.py \
-    --episodes 100 \
-    --checkpoint checkpoints/best
+python evaluation/benchmark.py --episodes-per-task 50
 ```
 
-Run grounding evaluation:
+Single agents:
+
+```bash
+python evaluation/evaluate_navigation.py --checkpoint checkpoints/full/best.pt --episodes-per-task 50
+python evaluation/evaluate_navigation.py --baseline rule_parser --language unseen_vocab
+```
+
+Run grounding evaluation (open loop):
 
 ```bash
 python evaluation/evaluate_grounding.py \
-    --dataset ./dataset/test
+    --checkpoint checkpoints/full/best.pt --dataset dataset/test.npz
 ```
 
-Run latency benchmark:
+Run latency benchmark (PyTorch vs ONNX Runtime + end-to-end):
 
 ```bash
 python evaluation/evaluate_latency.py
@@ -1827,37 +1820,176 @@ python evaluation/evaluate_latency.py
 
 # 39. Results
 
-Results will be added after experimental validation.
+> **What these numbers are:** every number below was measured in the **VLA-Lite** benchmark that ships in
+> this repository (`vla/sim/`). It is a fast 2D semantic-terrain simulator built as a stand-in for the Gazebo
+> Harmonic world, which was not available in the environment used for these runs.
+> The policy is a **~0.38 M-parameter transformer trained from scratch** on CPU, not a LoRA-tuned pretrained VLM,
+> because model hubs were not reachable there. **Gazebo, real-robot and Jetson numbers have not been measured yet.**
+> Reproduce: `bash experiments/scripts/run_all_training.sh && python evaluation/benchmark.py` (raw data:
+> `experiments/results/results.json`).
+
+### Benchmark setup
+
+| Item | Value |
+|---|---|
+| World | 8 m × 8 m, 0.25 m cells; 11 terrain classes + 4 object classes × 4 colours; stairs, trees, bushes, trenches, hazard patches |
+| Observation | 96×96 robot-centred heading-aligned RGB (lighting / tint / noise randomized), 32×32 semantic map with **3 % per-cell label noise**, state `[x, y, yaw, v, ω]` |
+| Navigation | Safety validator → A* on the *perceived* semantic costmap (Nav2 stand-in), predicted avoid-classes made lethal; re-decide every 6 cells (closed loop) |
+| Training data | 20 000 expert scenes → 40 000 samples (start + mid-trajectory poses); 8 epochs, ~14 min / model on 2 CPU cores |
+| Test | **300 closed-loop episodes** (50 per task A–E + STOP) on unseen scenes, identical for every agent |
+| Strict success | ends ≤ 0.75 m from the correct object **and** no collision **and** no forbidden-terrain contact (STOP episodes: issues STOP) |
+| Collision | entering a true obstacle cell that the noisy semantic map labelled free |
 
 ## Navigation Benchmark
 
-| Model              | Success Rate | Collision Rate | Waypoint Error | Avg. Latency |
-| ------------------ | -----------: | -------------: | -------------: | -----------: |
-| Nav2               |          TBD |            TBD |            TBD |          TBD |
-| VLM + Nav2         |          TBD |            TBD |            TBD |          TBD |
-| VLA                |          TBD |            TBD |            TBD |          TBD |
-| VLA + Semantic Map |          TBD |            TBD |            TBD |          TBD |
+| Model | Success Rate | Grounding | Collision Rate | Constraint violation (D, E) | Waypoint Error | Avg. Policy Latency |
+| ----- | -----------: | --------: | -------------: | --------------------------: | -------------: | ------------------: |
+| Nav2 (oracle goal coordinates) | 72.3 % ± 5.1 | 100 % | 3.0 % | 74 % | 0.00 m | – |
+| Detector + Nav2 | 38.7 % ± 5.5 | 58.0 % | 5.7 % | 64 % | 1.66 m | 0.07 ms |
+| Rule parser + perception + Nav2 † | **95.7 % ± 2.3** | **97.3 %** | 4.0 % | 1 % | 0.04 m | 0.19 ms |
+| VLA (RGB + Lang + State) | 82.7 % ± 4.3 | 89.3 % | 6.3 % | 0 % | 0.53 m | 3.2 ms |
+| **VLA + Semantic Map (full)** | **92.0 % ± 3.1** | **95.0 %** | 3.7 % | **0 %** | 0.21 m | 4.2 ms |
+
+± is the 95 % binomial confidence interval. Latency: mean `agent.act()` time in closed loop, PyTorch FP32, 2 vCPU.
+† The README's "VLM + Nav2" baseline needs a pretrained VLM. It is replaced by a hand-engineered modular pipeline:
+a regex parser over the training vocabulary, semantic-map instances, colour read from the camera image, and a geometric relation check.
+It is a strong upper reference on in-distribution language (see generalization below).
+
+Success by task (`experiments/results/success_by_task.png`):
+
+| Model | A object | B attribute | C spatial | D terrain | E multi | STOP |
+|---|---:|---:|---:|---:|---:|---:|
+| Nav2 (oracle goal) | 100 | 94 | 90 | 20 | 30 | 100 |
+| Detector + Nav2 | 98 | 42 | 28 | 10 | 0 | 54 |
+| Rule parser + perception + Nav2 † | 98 | 92 | 94 | 96 | 94 | 100 |
+| VLA + Semantic Map (full) | 94 | 84 | 86 | 92 | 96 | 100 |
+
+![Success by task](experiments/results/success_by_task.png)
+
+**Key observations**
+
+* Knowing the goal is not enough: the oracle-goal planner violates the language constraint in 74 % of
+  D/E episodes, because "avoid the mud" never reaches it. The VLA's avoid-class output is injected into the costmap and
+  gives **0 % violations**.
+* Keyword detection without attributes or relations fails as soon as there are distractors (B: 42 %, C: 28 %).
+* The full VLA is within the confidence interval of the hand-built pipeline on seen language (92.0 ± 3.1 vs 95.7 ± 2.3)
+  while learning grounding, relations, constraints and STOP end-to-end from demonstrations.
+
+![Demo episode](assets/demo_episode.png)
+
+*Same scene, same instruction. Left: model trained without terrain-constraint data. Right: full VLA. Cross: first
+predicted waypoint. Green box: correct target.*
 
 ---
 
 ## Ablation Study
 
-| Configuration                 | Success | Grounding | Collision |
-| ----------------------------- | ------: | --------: | --------: |
-| RGB + Language                |     TBD |       TBD |       TBD |
-| RGB + Language + State        |     TBD |       TBD |       TBD |
-| RGB + Language + Semantic Map |     TBD |       TBD |       TBD |
-| Full Model                    |     TBD |       TBD |       TBD |
+Closed-loop, 300 episodes each:
+
+| Configuration | Success | Grounding | Collision | Open-loop grounding (test) |
+| ------------- | ------: | --------: | --------: | -------------------------: |
+| RGB + Language | 17.7 % | 35.0 % | 0.0 % | 9.5 % |
+| RGB + State (no language) | 44.3 % | 53.7 % | 6.7 % | 55.5 % |
+| RGB + Language + State | 82.7 % | 89.3 % | 6.3 % | 87.3 % |
+| RGB + Language + Semantic Map | 74.3 % | 76.0 % | 1.0 % | 74.2 % |
+| **Full Model** | **92.0 %** | **95.0 %** | 3.7 % | **97.2 %** |
+
+* **Robot state is essential (Ablation C):** without the pose, a robot-centred image cannot be placed in world coordinates.
+  RGB + Language only reaches the right object in ~4 % of A–E episodes; its 17.7 % comes almost entirely from STOP.
+  With the pose, the image is lifted into the world grid (BEV warp), and RGB + Lang + State reaches 82.7 %.
+* **The semantic map adds +9.3 points (Ablation A)**, mainly on spatial relations (C: 62 → 86 %) and multi-condition
+  instructions (E: 78 → 96 %), and halves waypoint error (0.53 → 0.21 m).
+* **Language (Ablation B):** without the instruction, success drops to 44.3 %. The model can still exploit scene
+  priors, such as single-object D scenes.
+* Ablation E (waypoint vs. direct velocity prediction) has **not been run yet**.
+
+### Parameter-efficient adaptation (Ablation D proxy)
+
+A source model was trained on tasks A, B, C and STOP (no terrain constraints), then adapted for 3 epochs on the full mix:
+
+| Adaptation | Trainable params | Success (all) | Success D+E | Success A–C+STOP | Violation (D, E) |
+|---|---:|---:|---:|---:|---:|
+| None (source model) | 0 | 66.3 % | 18 % | 90.5 % | 61 % |
+| Frozen backbone, heads only | 21.5 k (5.6 %) | 64.7 % | 14 % | 90.0 % | 77 % |
+| **LoRA r = 8 + heads** | **43.0 k (11 %)** | **86.7 %** | **79 %** | 90.5 % | 11 % |
+| Full fine-tune | 382.7 k (100 %) | 90.0 % | 90 % | 90.0 % | 1 % |
+
+LoRA recovers most of the full fine-tune gain (79 % vs 90 % on the new tasks) while training 11 % of the parameters,
+and keeps source-task performance. This adapts a *from-scratch* backbone. It shows the mechanism works but is not
+yet the pretrained-VLM experiment from Q3. In frozen / LoRA mode the encoders, including the word embeddings of the
+new avoidance words, stay frozen.
+
+---
+
+## Generalization (Task F + domain randomization)
+
+| Agent | Seen | Unseen phrasing | Unseen vocabulary | Unseen lighting |
+|---|---:|---:|---:|---:|
+| VLA + Semantic Map (full) | 92.0 % | 83.7 % | **37.3 %** | 88.0 % |
+| Rule parser + perception + Nav2 † | 95.7 % | 95.7 % | 16.7 % | 95.0 % |
+| Detector + Nav2 | 38.7 % | 38.7 % | 16.7 % | 38.7 % |
+
+* *Unseen phrasing:* held-out verbs, relation and avoidance templates ("make your way to", "right by the",
+  "but stay clear of the"). *Unseen vocabulary:* held-out nouns (bin, carton, lorry, signboard, staircase, oak, sludge,
+  pool, wreckage). *Unseen lighting:* gain 0.35–0.55 with ±20 % colour tint (train: 0.75–1.15).
+* The rule parser does not care about phrasing but collapses on new nouns (16.7 % = STOP episodes only). The VLA degrades
+  more gracefully (37.3 %) because its char-trigram word features partially transfer, e.g. *staircase* ↔ *stairs*.
+* **Open-vocabulary grounding is the main open problem.** A model trained from scratch on 20 template nouns cannot map
+  *lorry* → truck. This is exactly what the planned pretrained VLM backbone (Phase 3) is for.
+
+![Generalization](experiments/results/generalization.png)
+
+---
+
+## Failure Analysis (full VLA, 24 failed episodes of 300)
+
+| Failure mode (README §30) | Episodes |
+|---|---:|
+| Collision caused by semantic-segmentation error (obstacle labelled free) | 11 |
+| Incorrect object grounding | 7 |
+| False STOP (target judged absent) | 4 |
+| Did not reach goal (replan / timeout) | 2 |
+| Terrain-constraint violation | 0 |
+
+Example (`python vla/inference/inference.py --task E_multi --seed 3`):
+
+```text
+Instruction: reach the red vehicle next to the tree without crossing the muddy area
+Predicted:   GO_TO  x = 2.26  y = 1.51   avoid = [mud]   confidence = 0.61
+Ground truth: red truck at x = 2.75, y = 3.50
+Root cause:  relation grounding. The waypoint lands 2.0 m away, between the tree and the wrong object.
+Note:        confidence 0.61 vs ≈1.00 on correct predictions, so a confidence gate in the safety layer would catch it.
+```
+
+Collisions are the largest category, and they come from perception, not the policy: the oracle-goal and rule-based agents show
+the same 3–4 % collision rate under the same map noise. On the robot, Nav2's LiDAR obstacle layer addresses this.
+
+---
+
+## Previous iteration (kept for transparency)
+
+The first full-model run used 4 000 training scenes (16 000 samples, 12 epochs). It reached train loss 0.01 but only
+**54.0 % open-loop test grounding** (60 % val), which is scene memorization. Increasing scene diversity to 20 000 scenes,
+re-sampling map noise per batch and adding dropout raised it to **97.2 %**. An earlier architecture, whose waypoint queries
+carried only positional information, did not learn at all (goal loss stuck at ln 64). Fusing map + world-warped image
+features into the queries fixed it.
 
 ---
 
 # 40. Jetson Benchmark
 
-| Platform    | Precision | FPS | Latency | GPU Memory |
-| ----------- | --------- | --: | ------: | ---------: |
-| Desktop GPU | FP16      | TBD |     TBD |        TBD |
-| Jetson Orin | FP16      | TBD |     TBD |        TBD |
-| Jetson Orin | INT8      | TBD |     TBD |        TBD |
+| Platform | Runtime | Precision | FPS | Latency (mean / p95) | Model size |
+| -------- | ------- | --------- | --: | ------------------: | ---------: |
+| Cloud VM, 2 vCPU x86-64, no GPU | PyTorch 2.x eager | FP32 | ~274 | 3.65 / 4.20 ms | 1.6 MB |
+| Cloud VM, 2 vCPU x86-64, no GPU | ONNX Runtime 1.x | FP32 | ~459 | 2.18 / 2.59 ms | 1.6 MB |
+| Desktop GPU | TensorRT | FP16 | TBD | TBD | |
+| Jetson Orin | TensorRT | FP16 | TBD | TBD | |
+| Jetson Orin | TensorRT | INT8 | TBD | TBD | |
+
+* ONNX export (LoRA merged) matches PyTorch to a maximum absolute difference of **5.7 × 10⁻⁶**.
+* **End-to-end decision latency** (render observation → policy → safety check → A* plan) on the same CPU:
+  **7.1 ms mean / 10.6 ms p95** (policy 4.1 ms, planning 2.2 ms, observation 0.8 ms).
+* FPS = 1000 / mean latency at batch 1. Jetson rows need the hardware: `deployment/build_engine.sh` is ready but has not been run.
 
 ---
 
@@ -1966,6 +2098,16 @@ What is the trade-off between model size and real-time inference latency?
 ### Q6
 
 Can the model operate effectively when deployed on resource-constrained edge hardware?
+
+---
+
+### Findings so far (VLA-Lite, see §39)
+
+* **Q1:** in distribution, yes. 95 % closed-loop grounding with distractors, spatial relations and STOP cases. Not yet on unseen nouns (37 % success).
+* **Q2:** yes. +9.3 points success, 0.53 → 0.21 m waypoint error, with the biggest gains on spatial / multi-condition tasks.
+* **Q3:** the mechanism works. LoRA with 11 % of parameters recovers 79 % vs 90 % (full fine-tune) on new terrain-constraint tasks. Not yet tested on a pretrained VLM.
+* **Q4:** robust to unseen phrasing (−8 pts) and lighting (−4 pts), weak on unseen vocabulary.
+* **Q5/Q6:** a 0.38 M-parameter policy runs at 2.2 ms (ONNX Runtime) on 2 CPU cores. Jetson is not measured yet.
 
 ---
 
@@ -2122,62 +2264,60 @@ This separation allows the project to investigate foundation-model capabilities 
 
 | Component              | Status         |
 | ---------------------- | -------------- |
-| ROS 2 infrastructure   | 🟡 In Progress |
-| Gazebo environment     | 🟡 In Progress |
-| Semantic perception    | 🟢 Available   |
-| Semantic mapping       | 🟢 Available   |
-| Dataset pipeline       | 🟡 In Progress |
-| VLM integration        | 🔴 Planned     |
-| VLA action head        | 🔴 Planned     |
-| LoRA fine-tuning       | 🔴 Planned     |
-| Closed-loop navigation | 🔴 Planned     |
-| Jetson deployment      | 🔴 Planned     |
-| Benchmark              | 🔴 Planned     |
-| Real robot evaluation  | 🔴 Planned     |
+| VLA-Lite 2D benchmark simulator | 🟢 Done (`vla/sim/`) |
+| Dataset pipeline       | 🟢 Done (collect / validate / convert / instructions) |
+| VLA model + action head | 🟢 Done (from-scratch backbone) |
+| LoRA fine-tuning       | 🟢 Implemented + adaptation study |
+| Closed-loop navigation | 🟢 Done in VLA-Lite |
+| Benchmark, baselines, ablations | 🟢 Done in VLA-Lite (§39) |
+| ONNX export            | 🟢 Done (parity 5.7e-6) |
+| ROS 2 packages (nodes, msgs, launch) | 🟡 Written, not yet run on ROS 2 |
+| Gazebo environment     | 🟡 Starter world + launch files, untested |
+| Semantic perception    | 🟢 Available (author's YOLO11-Seg); ROS adapter + projection written |
+| Pretrained VLM integration | 🔴 Planned (not reachable in the build environment) |
+| Jetson deployment      | 🔴 Planned (`deployment/build_engine.sh` ready) |
+| Real robot evaluation  | 🔴 Planned |
 
-> **Note:** Results and performance numbers will only be reported after experimental validation.
+> **Note:** All numbers in §39–40 come from the VLA-Lite benchmark and CPU runs described there. No Gazebo, Jetson or
+> real-robot numbers are claimed.
 
 ---
 
 # 47. Reproducibility
 
-All experiments should record:
+All experiments record their configuration in each checkpoint (`config`, modality flags, vocabulary, LoRA settings,
+validation metrics). Training logs: `experiments/logs/`, `checkpoints/*/train_log.json`.
 
-```text
-Model checkpoint
-Dataset version
-Training configuration
-Random seed
-GPU
-CUDA version
-PyTorch version
-ROS 2 version
-Gazebo version
-Inference precision
-```
-
-Example:
+Reported run:
 
 ```yaml
 experiment:
-  name: vla_semantic_navigation_v1
+  name: vla_lite_semantic_navigation_v2
 
 environment:
-  ros: humble
-  gazebo: harmonic
+  simulator: VLA-Lite 2D (vla/sim), map noise 0.03
+  ros: not used for reported numbers
+  gazebo: not used for reported numbers
 
 model:
-  backbone: <model>
-  precision: fp16
-  lora: true
+  backbone: vla_lite_transformer (d=64, 3 layers, 382,732 params)
+  precision: fp32
+  lora: r=8, alpha=16 (adaptation study only)
 
 training:
   seed: 42
-  epochs: 10
-  batch_size: 8
+  epochs: 8
+  batch_size: 64
+  dataset: 20,000 scenes / 40,000 samples (collect.py seed 1,000,000)
+
+evaluation:
+  closed_loop_scene_seed: 7000000
+  episodes: 300 (50 per task)
 
 hardware:
-  gpu: <GPU>
+  cpu: 2 vCPU x86-64 cloud VM
+  gpu: none
+  python: 3.13, torch: 2.x CPU, onnxruntime: 1.2x
 ```
 
 ---
