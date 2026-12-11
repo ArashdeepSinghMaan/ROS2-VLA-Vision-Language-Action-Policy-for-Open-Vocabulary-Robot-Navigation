@@ -1,0 +1,29 @@
+[
+ {
+  "epoch": 1,
+  "train_loss": 0.4625746968507767,
+  "action_acc": 0.9866666666666667,
+  "grounding_acc": 0.9433333333333334,
+  "waypoint_error_m": 0.2810234260559082,
+  "avoid_exact_acc": 0.67,
+  "elapsed_s": 43.1
+ },
+ {
+  "epoch": 2,
+  "train_loss": 0.31526656959056854,
+  "action_acc": 0.98,
+  "grounding_acc": 0.9466666666666667,
+  "waypoint_error_m": 0.23781018352508546,
+  "avoid_exact_acc": 0.6666666666666666,
+  "elapsed_s": 86.5
+ },
+ {
+  "epoch": 3,
+  "train_loss": 0.30802901887893674,
+  "action_acc": 0.9866666666666667,
+  "grounding_acc": 0.95,
+  "waypoint_error_m": 0.23526219940185547,
+  "avoid_exact_acc": 0.6666666666666666,
+  "elapsed_s": 129.5
+ }
+]

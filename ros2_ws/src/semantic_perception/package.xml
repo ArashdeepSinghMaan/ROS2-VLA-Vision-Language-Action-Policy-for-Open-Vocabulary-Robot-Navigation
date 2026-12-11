@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>semantic_perception</name>
+  <version>0.1.0</version>
+  <description>ROS2-VLA-Navigation: semantic_perception</description>
+  <maintainer email="todo@example.com">Arashdeep Singh</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>robot_interfaces</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>
